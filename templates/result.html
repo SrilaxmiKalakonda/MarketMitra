@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MarketMitra – Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+
+<h2>Price Forecast</h2>
+
+<p>Present Price : ₹{{ present }}</p>
+<p>After 1 Month : ₹{{ m1 }}</p>
+<p>After 2 Months : ₹{{ m2 }}</p>
+<p>After 3 Months : ₹{{ m3 }}</p>
+<p>Trend : {{ trend }}</p>
+
+<canvas id="priceChart"></canvas>
+
+<h3>👨‍🌾 Farmer Perspective</h3>
+<ul>{% for f in farmer %}<li>{{ f }}</li>{% endfor %}</ul>
+
+<h3>🧺 Consumer Perspective</h3>
+<ul>{% for c in consumer %}<li>{{ c }}</li>{% endfor %}</ul>
+
+<h3>🏪 Reseller Perspective</h3>
+<ul>{% for r in reseller %}<li>{{ r }}</li>{% endfor %}</ul>
+
+</div>
+
+<script>
+    const labels = JSON.parse('{{ chart_labels | tojson | safe }}');
+    const prices = JSON.parse('{{ chart_prices | tojson | safe }}');
+
+    new Chart(document.getElementById("priceChart"), {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Price (₹/quintal)",
+                data: prices,
+                borderColor: "green",
+                borderWidth: 2,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>
